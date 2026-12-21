@@ -59,3 +59,14 @@
 .primary-contact .contact-action{border-color:rgba(255,255,255,.25);color:#fff}.primary-contact .whatsapp-contact{background:#1eaa61;border-color:#1eaa61}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.contact-card{grid-template-columns:auto 1fr;padding:22px 18px;gap:14px}.contact-action{grid-column:1/-1;width:100%}.contact-initials{width:50px;height:50px}.contact-card h3{font-size:22px}}
+
+/* Balanced desktop portfolio: two aligned rows without empty grid tracks */
+@media(min-width:901px){
+  .work .section-head,.portfolio-grid{max-width:1320px;margin-left:auto;margin-right:auto}
+  .portfolio-grid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;grid-auto-flow:row;gap:22px}
+  .portfolio-card,.portfolio-card.p-large,.portfolio-card.p-wide{margin-bottom:18px}
+  .portfolio-card{grid-column:span 5}
+  .portfolio-card.p-large{grid-column:span 7}
+  .portfolio-card.p-wide{grid-column:6/span 7}
+  .portfolio-image,.palace,.desert{height:clamp(320px,27vw,430px)}
+}
