@@ -73,7 +73,7 @@ nextButton.addEventListener('click', () => {
       summary.append(item);
     });
     const message = `Hello EVENTO, I'm ${name}. I'd like to plan a ${eventName} in ${location}. Guest count: ${guests}. Budget: ${budget}. Services: ${services.join(', ') || 'To be discussed'}.`;
-    document.querySelector('[data-whatsapp-brief]').href = `https://wa.me/911234567890?text=${encodeURIComponent(message)}`;
+    document.querySelector('[data-whatsapp-brief]').href = `https://wa.me/918769888100?text=${encodeURIComponent(message)}`;
     steps.forEach(step => step.classList.remove('active'));
     document.querySelector('.form-success').classList.add('active');
     document.querySelector('.form-nav').style.display = 'none';

@@ -43,3 +43,19 @@
 .jaipur:before{background:url('assets/jaipur-courtyard.png') center/cover}
 .jodhpur:before{background:url('assets/garden-celebration.png') center/cover}
 .jaisalmer:before{background:url('assets/desert-engagement.png') center/cover}
+
+/* Company points of contact */
+.contacts{background:#f3efe7}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:28px;background:#fff;border:1px solid #e5e0d7;border-radius:6px;transition:transform .25s ease,box-shadow .25s ease}
+.contact-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(25,21,30,.08)}
+.contact-card.primary-contact{background:#171823;color:#fff;border-color:#171823}
+.contact-initials{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#f7e7dc;color:var(--orange);font:20px var(--serif)}
+.primary-contact .contact-initials{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff}
+.contact-card span{display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:#8b8782}
+.primary-contact span{color:#aaaab3}.contact-card h3{margin:0 0 6px;font:25px var(--serif)}
+.contact-card div>a{color:var(--muted);font-size:14px;text-decoration:none}.primary-contact div>a{color:#d6d5de}
+.contact-action{min-width:84px;padding:11px 15px;border:1px solid var(--line);border-radius:999px;text-align:center;text-decoration:none;font-size:13px;font-weight:700}
+.primary-contact .contact-action{border-color:rgba(255,255,255,.25);color:#fff}.primary-contact .whatsapp-contact{background:#1eaa61;border-color:#1eaa61}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.contact-card{grid-template-columns:auto 1fr;padding:22px 18px;gap:14px}.contact-action{grid-column:1/-1;width:100%}.contact-initials{width:50px;height:50px}.contact-card h3{font-size:22px}}
