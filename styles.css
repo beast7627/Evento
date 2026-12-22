@@ -70,3 +70,53 @@
   .portfolio-card.p-wide{grid-column:6/span 7}
   .portfolio-image,.palace,.desert{height:clamp(320px,27vw,430px)}
 }
+
+/* Unified colourful contact cards and mobile conversion actions */
+.contact-card,.contact-card.primary-contact{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff7f2 52%,#fff0f7 100%);color:var(--ink);border:1px solid rgba(255,107,61,.24);border-radius:12px;box-shadow:0 10px 30px rgba(45,28,57,.06)}
+.contact-card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--orange),var(--pink),var(--violet))}
+.contact-initials,.primary-contact .contact-initials{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;box-shadow:0 8px 20px rgba(232,62,140,.2)}
+.primary-contact span{color:#8b8782}.primary-contact div>a{color:var(--muted)}
+.contact-actions{display:flex;align-items:center;gap:8px}
+.contact-action.call-contact,.primary-contact .contact-action.call-contact{background:linear-gradient(100deg,var(--orange),#ff8b45);border-color:transparent;color:#fff}
+.contact-action.whatsapp-contact,.primary-contact .contact-action.whatsapp-contact{background:#1eaa61;border-color:#1eaa61;color:#fff}
+@media(max-width:640px){
+  .contact-actions{grid-column:1/-1;width:100%}
+  .contact-actions .contact-action{grid-column:auto;flex:1;width:100%}
+  .mobile-action-bar{grid-template-columns:.7fr 1fr 1.15fr}
+  .mobile-action-bar a,.mobile-action-bar button{font-size:13px}
+  .mobile-action-bar .mobile-call{color:var(--ink)}
+  .mobile-action-bar .mobile-whatsapp{background:#1eaa61;color:#fff}
+}
+
+/* Professional contact-card refinement */
+.contacts{background:#f5f4f1}
+.contact-grid{gap:18px}
+.contact-card,.contact-card.primary-contact{overflow:hidden;background:#fff;color:var(--ink);border:1px solid #ddd9d1;border-radius:8px;box-shadow:0 8px 24px rgba(22,24,35,.045)}
+.contact-card:before{inset:0 0 auto 0;width:auto;height:3px;background:#1b2033}
+.contact-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(22,24,35,.08);border-color:#cbc6bc}
+.contact-initials,.primary-contact .contact-initials{background:#eef0f4;color:#20263b;border:1px solid #dce0e7;box-shadow:none;font-family:var(--serif)}
+.contact-card span,.primary-contact span{color:#75737a;font-size:11px;font-weight:700}
+.contact-card h3{color:#171923}
+.contact-card div>a,.primary-contact div>a{color:#5f616b}
+.contact-actions{gap:9px}
+.contact-action{min-width:82px;padding:10px 14px;border-radius:5px;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.contact-action.call-contact,.primary-contact .contact-action.call-contact{background:#20263b;border:1px solid #20263b;color:#fff}
+.contact-action.call-contact:hover{background:#101522;border-color:#101522}
+.contact-action.whatsapp-contact,.primary-contact .contact-action.whatsapp-contact{background:#fff;border:1px solid #207a4b;color:#17633c}
+.contact-action.whatsapp-contact:hover{background:#f0f8f4;border-color:#17633c}
+
+/* Balanced professional colour palette */
+.contact-card,.contact-card.primary-contact{background:linear-gradient(135deg,#fff 55%,#fff7f2 100%)}
+.contact-card:nth-child(2){background:linear-gradient(135deg,#fff 55%,#f6f4ff 100%)}
+.contact-card:nth-child(3){background:linear-gradient(135deg,#fff 55%,#fff9ec 100%)}
+.contact-card:nth-child(4){background:linear-gradient(135deg,#fff 55%,#eef8f6 100%)}
+.contact-card:before{background:#e96845}
+.contact-card:nth-child(2):before{background:#6854a8}
+.contact-card:nth-child(3):before{background:#c8952e}
+.contact-card:nth-child(4):before{background:#317b72}
+.contact-card .contact-initials{background:#fff0e9;color:#b9492b;border-color:#f2d1c4}
+.contact-card:nth-child(2) .contact-initials{background:#f0edfa;color:#57438f;border-color:#dcd5ef}
+.contact-card:nth-child(3) .contact-initials{background:#fff4d9;color:#8b671b;border-color:#f0dfb5}
+.contact-card:nth-child(4) .contact-initials{background:#e7f4f1;color:#27665f;border-color:#cce5df}
+.contact-action.whatsapp-contact,.primary-contact .contact-action.whatsapp-contact{background:#207a4b;border-color:#207a4b;color:#fff}
+.contact-action.whatsapp-contact:hover{background:#17633c;border-color:#17633c}
