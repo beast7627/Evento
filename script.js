@@ -40,7 +40,7 @@ function setStep(step) {
   progressFill.style.width = `${step * 25}%`;
   progressStep.textContent = step;
   backButton.disabled = step === 1;
-  nextButton.textContent = step === 4 ? 'Send enquiry' : 'Continue';
+  nextButton.textContent = step === 4 ? 'Review your plan' : 'Continue';
 }
 
 function openPlanner(eventType = '') {
@@ -74,7 +74,13 @@ document.querySelectorAll('[data-open-planner]').forEach(button => button.addEve
 document.querySelectorAll('.event-card').forEach(card => card.addEventListener('click', () => openPlanner(card.dataset.type)));
 document.querySelectorAll('.destination-card').forEach(card => card.addEventListener('click', () => openPlanner(card.dataset.type)));
 document.querySelector('.close-planner').addEventListener('click', () => planner.close());
-document.querySelector('.close-success').addEventListener('click', () => planner.close());
+document.querySelector('.close-success')?.addEventListener('click', () => planner.close());
+document.querySelector('.edit-plan').addEventListener('click', () => {
+  document.querySelector('.form-success').classList.remove('active');
+  document.querySelector('.form-nav').style.display = '';
+  document.querySelector('.progress').style.visibility = '';
+  setStep(4);
+});
 planner.addEventListener('close', () => { document.body.style.overflow = ''; });
 planner.addEventListener('click', event => { if (event.target === planner) planner.close(); });
 
@@ -112,7 +118,9 @@ nextButton.addEventListener('click', () => {
     document.querySelector('.success-name').textContent = name;
     const summary = document.querySelector('.brief-summary');
     summary.replaceChildren();
-    [['Occasion', eventName], ['Location', location], ['Guests', guests], ['Budget', budget]].forEach(([label, value]) => {
+    const eventDate = form.elements.date.value || 'To be confirmed';
+    const serviceText = services.join(', ') || 'To be discussed';
+    [['Occasion', eventName], ['Location', location], ['Event date', eventDate], ['Guests', guests], ['Budget', budget], ['Services', serviceText]].forEach(([label, value]) => {
       const item = document.createElement('span');
       const detail = document.createElement('strong');
       item.append(document.createTextNode(label));
@@ -120,8 +128,9 @@ nextButton.addEventListener('click', () => {
       item.append(detail);
       summary.append(item);
     });
-    const message = `Hello EVENTO, I'm ${name}. I'd like to plan a ${eventName} in ${location}. Guest count: ${guests}. Budget: ${budget}. Services: ${services.join(', ') || 'To be discussed'}.`;
+    const message = `Hello EVENTO, I'm ${name}. Here is my event plan for review:\n\nOccasion: ${eventName}\nLocation: ${location}\nPreferred date: ${eventDate}\nGuest count: ${guests}\nBudget: ${budget}\nServices: ${serviceText}\nPhone: ${form.elements.phone.value.trim()}\nEmail: ${form.elements.email.value.trim() || 'Not provided'}\nAdditional notes: ${form.elements.message.value.trim() || 'None'}`;
     document.querySelector('[data-whatsapp-brief]').href = `https://wa.me/918769888100?text=${encodeURIComponent(message)}`;
+    document.querySelector('[data-email-brief]').href = `mailto:evento@gmail.com?subject=${encodeURIComponent(`EVENTO plan — ${eventName} — ${name}`)}&body=${encodeURIComponent(message)}`;
     steps.forEach(step => step.classList.remove('active'));
     document.querySelector('.form-success').classList.add('active');
     document.querySelector('.form-nav').style.display = 'none';

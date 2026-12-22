@@ -142,3 +142,13 @@
 .custom-field.visible{display:block}
 .form-step input:invalid:not(:placeholder-shown),.form-step select:invalid{border-color:#d96b6b}
 .form-step input:focus,.form-step select:focus,.form-step textarea:focus{outline:2px solid rgba(255,107,61,.18);border-color:var(--orange)}
+
+/* Clear review-before-send experience */
+.send-plan-box{margin-top:18px;padding:20px;background:#f7f5f0;border:1px solid #e5e0d7;border-radius:10px;text-align:left}
+.send-plan-box h4{margin:0 0 6px;font:22px var(--serif);color:var(--ink)}
+.send-plan-box>p{margin:0 0 16px;font-size:13px}
+.send-plan-box .success-actions{justify-content:flex-start}
+.email-button{display:inline-block;text-decoration:none;background:#20263b;color:#fff}
+.edit-plan{margin:16px auto 0;border:0;background:transparent;color:#5f616b;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-weight:700}
+.brief-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.send-plan-box{padding:17px}.send-plan-box .success-actions{gap:9px}.brief-summary{grid-template-columns:1fr}}
