@@ -120,3 +120,25 @@
 .contact-card:nth-child(4) .contact-initials{background:#e7f4f1;color:#27665f;border-color:#cce5df}
 .contact-action.whatsapp-contact,.primary-contact .contact-action.whatsapp-contact{background:#207a4b;border-color:#207a4b;color:#fff}
 .contact-action.whatsapp-contact:hover{background:#17633c;border-color:#17633c}
+
+/* Clearly identifiable footer contact links */
+.footer-top .footer-contact{gap:15px}
+.footer-contact-row{display:grid!important;grid-template-columns:34px 1fr;align-items:center;gap:11px;padding:8px 10px 8px 0;border-radius:6px;color:#fff;transition:color .2s ease,transform .2s ease}
+.footer-contact-row:not(.location-row):hover{color:#ffad62;transform:translateX(3px)}
+.footer-contact-icon{width:34px;height:34px;display:grid!important;place-items:center;border:1px solid #343642;border-radius:50%;color:#ff9c4d;font-size:15px}
+.footer-contact-row>span:last-child{display:flex!important;flex-direction:column;gap:3px}
+.footer-contact-row small{color:#777985;text-transform:uppercase;letter-spacing:.1em;font-size:9px;font-weight:700}
+.footer-contact-row strong{color:inherit;font-size:14px;font-weight:600}
+.location-row{color:#c4c4ca}
+
+/* Planner required fields, validation and custom values */
+.required-mark{color:#d83a3a!important;font-family:var(--sans);font-size:.72em;font-style:normal;font-weight:800}
+.form-step label{position:relative}
+.form-step label>.required-mark,.form-step label>.optional-label{position:absolute;right:0;top:0}
+.optional-label{color:#8b8782;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.required-note{margin:4px 0 0;color:#777;font-size:11px}
+.form-error{min-height:18px;margin:12px 0 0;color:#c52f2f;font-size:12px;font-weight:700}
+.custom-field{display:none;margin-top:10px;width:100%;border-color:#c8c3bb}
+.custom-field.visible{display:block}
+.form-step input:invalid:not(:placeholder-shown),.form-step select:invalid{border-color:#d96b6b}
+.form-step input:focus,.form-step select:focus,.form-step textarea:focus{outline:2px solid rgba(255,107,61,.18);border-color:var(--orange)}

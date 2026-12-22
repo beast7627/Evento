@@ -7,6 +7,33 @@ const nextButton = document.querySelector('.next-button');
 const backButton = document.querySelector('.back-button');
 let currentStep = 1;
 
+const budgetRanges = {
+  Wedding: ['Under ₹5 lakh', '₹5–15 lakh', '₹15–30 lakh', '₹30–60 lakh', '₹60 lakh+'],
+  Corporate: ['Under ₹1 lakh', '₹1–5 lakh', '₹5–15 lakh', '₹15–30 lakh', '₹30 lakh+'],
+  Birthday: ['Under ₹25,000', '₹25,000–50,000', '₹50,000–1 lakh', '₹1–3 lakh', '₹3 lakh+'],
+  Festival: ['Under ₹5 lakh', '₹5–15 lakh', '₹15–30 lakh', '₹30–60 lakh', '₹60 lakh+'],
+  Cultural: ['Under ₹1 lakh', '₹1–5 lakh', '₹5–15 lakh', '₹15–30 lakh', '₹30 lakh+'],
+  Custom: ['Under ₹50,000', '₹50,000–2 lakh', '₹2–5 lakh', '₹5–15 lakh', '₹15 lakh+']
+};
+
+function updateBudgetOptions(eventType) {
+  const budget = form.elements.budget;
+  const selected = budget.value;
+  budget.replaceChildren(new Option('Select a range', ''));
+  (budgetRanges[eventType] || budgetRanges.Custom).forEach(range => budget.add(new Option(range, range)));
+  budget.add(new Option('Not decided yet', 'Not decided yet'));
+  budget.add(new Option('Custom budget', 'Custom'));
+  if ([...budget.options].some(option => option.value === selected)) budget.value = selected;
+  toggleCustomField(budget, form.elements.customBudget);
+}
+
+function toggleCustomField(select, input) {
+  const isCustom = select.value === 'Custom';
+  input.classList.toggle('visible', isCustom);
+  input.required = isCustom;
+  if (!isCustom) input.value = '';
+}
+
 function setStep(step) {
   currentStep = step;
   steps.forEach(item => item.classList.toggle('active', Number(item.dataset.step) === step));
@@ -25,12 +52,23 @@ function openPlanner(eventType = '') {
     const exact = form.querySelector(`input[name="event"][value="${eventType}"]`);
     const fallback = form.querySelector('input[name="event"][value="Custom"]');
     (exact || fallback).checked = true;
+    updateBudgetOptions((exact || fallback).value);
     const destination = eventType.match(/in (.+)$/);
     if (destination) form.elements.location.value = destination[1];
   }
   planner.showModal();
   document.body.style.overflow = 'hidden';
 }
+
+form.querySelectorAll('input[name="event"]').forEach(input => input.addEventListener('change', () => {
+  updateBudgetOptions(input.value);
+  document.querySelector('[data-error="event"]').textContent = '';
+}));
+form.elements.guests.addEventListener('change', () => toggleCustomField(form.elements.guests, form.elements.customGuests));
+form.elements.budget.addEventListener('change', () => toggleCustomField(form.elements.budget, form.elements.customBudget));
+form.querySelectorAll('input[name="services"]').forEach(input => input.addEventListener('change', () => {
+  if (form.querySelector('input[name="services"]:checked')) document.querySelector('[data-error="services"]').textContent = '';
+}));
 
 document.querySelectorAll('[data-open-planner]').forEach(button => button.addEventListener('click', () => openPlanner()));
 document.querySelectorAll('.event-card').forEach(card => card.addEventListener('click', () => openPlanner(card.dataset.type)));
@@ -42,6 +80,16 @@ planner.addEventListener('click', event => { if (event.target === planner) plann
 
 nextButton.addEventListener('click', () => {
   const activeStep = steps[currentStep - 1];
+  if (currentStep === 1 && !form.querySelector('input[name="event"]:checked')) {
+    document.querySelector('[data-error="event"]').textContent = 'Please select an event type to continue.';
+    activeStep.querySelector('.choice-grid').animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});
+    return;
+  }
+  if (currentStep === 3 && !form.querySelector('input[name="services"]:checked')) {
+    document.querySelector('[data-error="services"]').textContent = 'Please select at least one service to continue.';
+    activeStep.querySelector('.choice-grid').animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});
+    return;
+  }
   const required = [...activeStep.querySelectorAll('[required]')];
   const valid = required.every(input => {
     if (input.type === 'radio') return activeStep.querySelector(`input[name="${input.name}"]:checked`);
@@ -58,8 +106,8 @@ nextButton.addEventListener('click', () => {
     const name = form.elements.name.value.trim() || 'there';
     const eventName = form.elements.event.value || 'Custom event';
     const location = form.elements.location.value.trim() || 'Rajasthan';
-    const guests = form.elements.guests.value || 'To be decided';
-    const budget = form.elements.budget.value || 'To be decided';
+    const guests = form.elements.guests.value === 'Custom' ? `${form.elements.customGuests.value} guests` : form.elements.guests.value;
+    const budget = form.elements.budget.value === 'Custom' ? form.elements.customBudget.value.trim() : form.elements.budget.value;
     const services = [...form.querySelectorAll('input[name="services"]:checked')].map(item => item.value);
     document.querySelector('.success-name').textContent = name;
     const summary = document.querySelector('.brief-summary');
