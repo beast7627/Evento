@@ -128,9 +128,9 @@ nextButton.addEventListener('click', () => {
       item.append(detail);
       summary.append(item);
     });
-    const message = `Hello EVENTO, I'm ${name}. Here is my event plan for review:\n\nOccasion: ${eventName}\nLocation: ${location}\nPreferred date: ${eventDate}\nGuest count: ${guests}\nBudget: ${budget}\nServices: ${serviceText}\nPhone: ${form.elements.phone.value.trim()}\nEmail: ${form.elements.email.value.trim() || 'Not provided'}\nAdditional notes: ${form.elements.message.value.trim() || 'None'}`;
+    const message = `Hello EVENTO BY ROYALS, I'm ${name}. Here is my event plan for review:\n\nOccasion: ${eventName}\nLocation: ${location}\nPreferred date: ${eventDate}\nGuest count: ${guests}\nBudget: ${budget}\nServices: ${serviceText}\nPhone: ${form.elements.phone.value.trim()}\nEmail: ${form.elements.email.value.trim() || 'Not provided'}\nAdditional notes: ${form.elements.message.value.trim() || 'None'}`;
     document.querySelector('[data-whatsapp-brief]').href = `https://wa.me/918769888100?text=${encodeURIComponent(message)}`;
-    document.querySelector('[data-email-brief]').href = `mailto:evento@gmail.com?subject=${encodeURIComponent(`EVENTO plan — ${eventName} — ${name}`)}&body=${encodeURIComponent(message)}`;
+    document.querySelector('[data-email-brief]').href = `mailto:evento@gmail.com?subject=${encodeURIComponent(`EVENTO BY ROYALS plan — ${eventName} — ${name}`)}&body=${encodeURIComponent(message)}`;
     steps.forEach(step => step.classList.remove('active'));
     document.querySelector('.form-success').classList.add('active');
     document.querySelector('.form-nav').style.display = 'none';
