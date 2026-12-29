@@ -22,11 +22,27 @@ function doPost(e) {
     };
     const row = headers.map(header => values[header] ?? '');
     const lastRow = sheet.getLastRow();
-    const existingIds = lastRow > 1
-      ? sheet.getRange(2, idColumn, lastRow - 1, 1).getDisplayValues().flat()
+    const dataRows = lastRow > 1
+      ? sheet.getRange(2, 1, lastRow - 1, headers.length).getDisplayValues()
       : [];
-    const existingIndex = existingIds.indexOf(data.enquiryId || '');
-    if (data.enquiryId && existingIndex !== -1) {
+    let existingIndex = data.enquiryId
+      ? dataRows.findIndex(existing => existing[idColumn - 1] === data.enquiryId)
+      : -1;
+
+    // Older submissions may not have an enquiry ID. Match their stable event/contact details
+    // so an edit can update the old row instead of creating a duplicate.
+    if (existingIndex === -1) {
+      existingIndex = dataRows.findIndex(existing =>
+        sameValue_(existing[headers.indexOf('Name')], data.name) &&
+        samePhone_(existing[headers.indexOf('Phone')], data.phone) &&
+        sameValue_(existing[headers.indexOf('Email')], data.email) &&
+        sameValue_(existing[headers.indexOf('Occasion')], data.occasion) &&
+        sameValue_(existing[headers.indexOf('Event date')], data.eventDate) &&
+        sameValue_(existing[headers.indexOf('Location')], data.location)
+      );
+    }
+
+    if (existingIndex !== -1) {
       sheet.getRange(existingIndex + 2, 1, 1, headers.length).setValues([row]);
     } else {
       sheet.appendRow(row);
@@ -37,6 +53,14 @@ function doPost(e) {
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(error) }))
       .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+function sameValue_(left, right) {
+  return String(left || '').trim().toLowerCase() === String(right || '').trim().toLowerCase();
+}
+
+function samePhone_(left, right) {
+  return String(left || '').replace(/\D/g, '') === String(right || '').replace(/\D/g, '');
 }
 
 function getEnquiriesSheet_() {
