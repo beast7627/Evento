@@ -154,7 +154,10 @@ nextButton.addEventListener('click', () => {
     summary.replaceChildren();
     const eventDate = form.elements.date.value || 'To be confirmed';
     const serviceText = services.join(', ') || 'To be discussed';
-    [['Occasion', eventName], ['Location', location], ['Event date', eventDate], ['Guests', guests], ['Budget', budget], ['Services', serviceText]].forEach(([label, value]) => {
+    const phone = form.elements.phone.value.trim();
+    const email = form.elements.email.value.trim() || 'Not provided';
+    const notes = form.elements.message.value.trim() || 'No additional note';
+    [['Occasion', eventName], ['Location', location], ['Event date', eventDate], ['Guests', guests], ['Budget', budget], ['Services', serviceText], ['Phone', phone], ['Email', email], ['Notes', notes]].forEach(([label, value]) => {
       const item = document.createElement('span');
       const detail = document.createElement('strong');
       item.append(document.createTextNode(label));
@@ -162,7 +165,7 @@ nextButton.addEventListener('click', () => {
       item.append(detail);
       summary.append(item);
     });
-    const message = `Hello EVENTO BY ROYALS, I'm ${name}. Here is my event plan for review:\n\nOccasion: ${eventName}\nLocation: ${location}\nPreferred date: ${eventDate}\nGuest count: ${guests}\nBudget: ${budget}\nServices: ${serviceText}\nPhone: ${form.elements.phone.value.trim()}\nEmail: ${form.elements.email.value.trim() || 'Not provided'}\nAdditional notes: ${form.elements.message.value.trim() || 'None'}`;
+    const message = `Hello EVENTO BY ROYALS, I'm ${name}. Here is my event plan for review:\n\nOccasion: ${eventName}\nLocation: ${location}\nPreferred date: ${eventDate}\nGuest count: ${guests}\nBudget: ${budget}\nServices: ${serviceText}\nPhone: ${phone}\nEmail: ${email}\nAdditional notes: ${notes}`;
     document.querySelector('[data-whatsapp-brief]').href = `https://wa.me/918769888100?text=${encodeURIComponent(message)}`;
     document.querySelector('[data-email-brief]').href = `mailto:EventoByRoyals@gmail.com?subject=${encodeURIComponent(`EVENTO BY ROYALS plan — ${eventName} — ${name}`)}&body=${encodeURIComponent(message)}`;
     logEnquiryToGoogleSheets('Enquiry form');
