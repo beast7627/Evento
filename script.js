@@ -6,6 +6,35 @@ const progressStep = document.querySelector('.progress span b');
 const nextButton = document.querySelector('.next-button');
 const backButton = document.querySelector('.back-button');
 let currentStep = 1;
+const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwjIkqtGKdYPSdUTQRqeP94Ulcwkp-znxkvKtxsxCv3uL7jVGi3_Bwo7Vid1yU0-G7y/exec';
+
+function logEnquiryToGoogleSheets(channel) {
+  if (!GOOGLE_SHEETS_WEB_APP_URL) return;
+  const whatsappLink = document.querySelector('[data-whatsapp-brief]');
+  const emailLink = document.querySelector('[data-email-brief]');
+  if (whatsappLink.dataset.logged === 'true' || emailLink.dataset.logged === 'true') return;
+
+  const payload = new URLSearchParams({
+    name: form.elements.name.value.trim(),
+    phone: form.elements.phone.value.trim(),
+    email: form.elements.email.value.trim(),
+    occasion: form.elements.event.value,
+    eventDate: form.elements.date.value,
+    location: form.elements.location.value.trim(),
+    guests: form.elements.guests.value === 'Custom' ? form.elements.customGuests.value : form.elements.guests.value,
+    budget: form.elements.budget.value === 'Custom' ? form.elements.customBudget.value.trim() : form.elements.budget.value,
+    services: [...form.querySelectorAll('input[name="services"]:checked')].map(item => item.value).join(', '),
+    notes: form.elements.message.value.trim(),
+    channel,
+    pageUrl: window.location.href
+  });
+  navigator.sendBeacon(GOOGLE_SHEETS_WEB_APP_URL, payload);
+  whatsappLink.dataset.logged = 'true';
+  emailLink.dataset.logged = 'true';
+}
+
+document.querySelector('[data-whatsapp-brief]').addEventListener('click', () => logEnquiryToGoogleSheets('WhatsApp'));
+document.querySelector('[data-email-brief]').addEventListener('click', () => logEnquiryToGoogleSheets('Email'));
 
 const budgetRanges = {
   Wedding: ['Under ₹5 lakh', '₹5–15 lakh', '₹15–30 lakh', '₹30–60 lakh', '₹60 lakh+'],
@@ -130,7 +159,7 @@ nextButton.addEventListener('click', () => {
     });
     const message = `Hello EVENTO BY ROYALS, I'm ${name}. Here is my event plan for review:\n\nOccasion: ${eventName}\nLocation: ${location}\nPreferred date: ${eventDate}\nGuest count: ${guests}\nBudget: ${budget}\nServices: ${serviceText}\nPhone: ${form.elements.phone.value.trim()}\nEmail: ${form.elements.email.value.trim() || 'Not provided'}\nAdditional notes: ${form.elements.message.value.trim() || 'None'}`;
     document.querySelector('[data-whatsapp-brief]').href = `https://wa.me/918769888100?text=${encodeURIComponent(message)}`;
-    document.querySelector('[data-email-brief]').href = `mailto:evento@gmail.com?subject=${encodeURIComponent(`EVENTO BY ROYALS plan — ${eventName} — ${name}`)}&body=${encodeURIComponent(message)}`;
+    document.querySelector('[data-email-brief]').href = `mailto:EventoByRoyals@gmail.com?subject=${encodeURIComponent(`EVENTO BY ROYALS plan — ${eventName} — ${name}`)}&body=${encodeURIComponent(message)}`;
     steps.forEach(step => step.classList.remove('active'));
     document.querySelector('.form-success').classList.add('active');
     document.querySelector('.form-nav').style.display = 'none';
