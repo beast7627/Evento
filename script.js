@@ -6,6 +6,7 @@ const progressStep = document.querySelector('.progress span b');
 const nextButton = document.querySelector('.next-button');
 const backButton = document.querySelector('.back-button');
 let currentStep = 1;
+let currentEnquiryId = '';
 const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwjIkqtGKdYPSdUTQRqeP94Ulcwkp-znxkvKtxsxCv3uL7jVGi3_Bwo7Vid1yU0-G7y/exec';
 
 function logEnquiryToGoogleSheets(channel) {
@@ -15,6 +16,7 @@ function logEnquiryToGoogleSheets(channel) {
   if (whatsappLink.dataset.logged === 'true' || emailLink.dataset.logged === 'true') return;
 
   const payload = new URLSearchParams({
+    enquiryId: currentEnquiryId,
     name: form.elements.name.value.trim(),
     phone: form.elements.phone.value.trim(),
     email: form.elements.email.value.trim(),
@@ -73,6 +75,7 @@ function setStep(step) {
 }
 
 function openPlanner(eventType = '') {
+  currentEnquiryId = globalThis.crypto?.randomUUID?.() || `evt-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   document.querySelector('.form-success').classList.remove('active');
   document.querySelector('.form-nav').style.display = '';
   document.querySelector('.progress').style.visibility = '';
@@ -105,6 +108,8 @@ document.querySelectorAll('.destination-card').forEach(card => card.addEventList
 document.querySelector('.close-planner').addEventListener('click', () => planner.close());
 document.querySelector('.close-success')?.addEventListener('click', () => planner.close());
 document.querySelector('.edit-plan').addEventListener('click', () => {
+  document.querySelector('[data-whatsapp-brief]').dataset.logged = 'false';
+  document.querySelector('[data-email-brief]').dataset.logged = 'false';
   document.querySelector('.form-success').classList.remove('active');
   document.querySelector('.form-nav').style.display = '';
   document.querySelector('.progress').style.visibility = '';
